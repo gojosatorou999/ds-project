@@ -1,31 +1,31 @@
-# Apex Ledger: Core Banking Ledger Simulation using Radix Sort and Pure C/C++ Custom Structures
+# Apex Ledger: Core Banking Ledger Simulation using Radix Sort and Pure C Custom Structures
 
-This repository contains a complete Data Structures project exploring the fundamentals of **How Banking Systems Work**. It utilizes custom pointer-based data structures in pure C/C++ (without STL containers or databases) and implements a stable Least Significant Digit (LSD) **Radix Sort** algorithm to sort customer balances and perform high-value transaction auditing. To showcase the simulated bank ledger, the system exports a clean, presentable, and responsive static HTML ledger report.
+A complete Data Structures and Algorithmic project exploring the fundamentals of **How Banking Systems Work**. Built entirely in **pure C** (using standard headers, custom pointer-based dynamic array structures, and low-level memory allocations with `malloc`/`realloc`), the system features an implementation of a stable Least Significant Digit (LSD) **Radix Sort** to perform linear-time account balance audits and high-value transaction log tracing directly in the terminal interface.
 
 ---
 
 ## 1. Abstract
-Modern core banking systems are centered around immutable, chronological ledgers, double-entry bookkeeping, and transaction consistency. Because databases can introduce substantial latency in massive distributed networks, fast, high-performance in-memory sorting of banking transactions and accounts is critical for risk management, liquidity tracking, and anti-money laundering (AML) audits. 
+Modern banking systems process large volumes of transactional data requiring low-latency storage, auditing, and threat detection. In-memory sorting of these data pools forms the basis for liquidity checks and Anti-Money Laundering (AML) transaction auditing. 
 
-This project presents a simulated core banking system built entirely in pure C/C++ utilizing raw pointer-based dynamic array structures (`AccountList` and `TransactionList`). To achieve high-efficiency sorting, we implement a custom Least Significant Digit (LSD) **Radix Sort** that operates in linear time $O(d \cdot (n + k))$ instead of comparison-based $O(n \log n)$ algorithms. The simulator logs real-time deposits, withdrawals, and account-to-account transfers, and dynamically exports this transaction ledger and customer list to a presentable `report.html` dashboard, illustrating the operational workflow of commercial banking systems without relying on third-party frameworks, external CSS, JavaScript, or database layers.
+This project implements a simulated banking ledger entirely in standard C, rejecting external databases, high-level languages, or the C++ Standard Template Library (STL) to focus on raw memory optimization. Using custom pointer-based structures (`AccountList` and `TransactionList`), our engine logs deposits, withdrawals, and account-to-account transfers. The system employs a stable Least Significant Digit (LSD) **Radix Sort** to sort transactions and customer balances in linear time $O(d \cdot (n + k))$ rather than the slower $O(n \log n)$ of comparison-based sorting algorithms. Ledgers and sorted audit records are displayed in clean command-line tables, illustrating core financial ledger mechanics with absolute dependency minimalism.
 
 ---
 
 ## 2. Introduction
-At the heart of every financial institution sits the **Core Banking System**, which processes daily financial transactions and updates account ledgers. 
+At the core of every financial institution sits the **Core Banking System**, managing the primary ledger of assets and liabilities.
 
-### How Banking Systems Work: Key Concepts
-1. **Ledgers**: A ledger is the master book of records containing account information and transaction details. In banking, the ledger is *immutable*—records are only appended, never modified or deleted. To adjust a mistake, an offsetting transaction is logged.
-2. **Double-Entry Bookkeeping**: Every transaction involves a transfer of value. A deposit increases the bank's liabilities (customer deposits) and assets (cash). A transfer debiting one account must credit another, ensuring that the ledger remains in absolute balance.
-3. **Transaction Logging**: To prevent race conditions, overdrafts, and double-spending, commercial banks log transactions chronologically and serialize transfers.
-4. **Compliance & Auditing**: Financial regulations require banks to run periodic reports. For example:
-   - **Liquidity & Asset Auditing**: Sorting accounts by balance to identify the bank’s major depositors and calculate total Assets Under Management (AUM).
-   - **Anti-Money Laundering (AML) Auditing**: Sorting all transactions by volume or value in real-time to identify suspicious high-value transfers (e.g., transactions exceeding threshold limits like $10,000).
+### Key Concepts in Financial Ledgers
+1. **Ledger Immutability**: Bank ledgers operate as append-only logs. Transactions are never deleted or updated. If a correction is required, a new balancing ledger entry is logged.
+2. **Double-Entry Bookkeeping**: Value is conserved. A transfer debits one account and credits another, keeping the net system assets in exact balance.
+3. **Transaction Logging**: Operations are ordered sequentially to prevent race conditions (such as double-spending) and enforce strict balance constraints (preventing unauthorized overdrafts).
+4. **Compliance Audits**: Financial regulatory frameworks mandate real-time sorting and auditing of data:
+   - **Depositor Ranking**: Sorting all active accounts by balance to evaluate liquidity pools and identify key asset-holding customers.
+   - **High-Value Transaction Audits**: Sorting the transaction ledger by amount to scan for large transfers that cross anti-money laundering (AML) regulatory thresholds.
 
 ---
 
 ## 3. Proposed Work
-To model this architecture in a clean, highly efficient C/C++ framework, we design a lightweight memory-efficient architecture:
+To model this architecture in a highly efficient C runtime, we implement a modular structural engine:
 
 ```
 +-------------------------------------------------------------------+
@@ -41,9 +41,9 @@ To model this architecture in a clean, highly efficient C/C++ framework, we desi
                                   |
                                   v
 +---------------------------------+---------------------------------+
-|                     Pure C/C++ Custom Ledgers                     |
-|     - AccountList (Dynamic Struct Pointer Array)                  |
-|     - TransactionList (Dynamic Struct Pointer Array)              |
+|                      Pure C Custom Ledgers                        |
+|   - AccountList (Dynamic Struct Pointer Array via malloc)         |
+|   - TransactionList (Dynamic Struct Pointer Array via malloc)     |
 +---------------------------------+---------------------------------+
                                   |
                                   v
@@ -55,102 +55,91 @@ To model this architecture in a clean, highly efficient C/C++ framework, we desi
                                   |
                                   v
 +---------------------------------+---------------------------------+
-|                    Static HTML Presentability                     |
-|   - Dynamically writes ledger tables & audit logs to report.html   |
+|                        Terminal Presentability                    |
+|   - Outputs formatted text tables directly to stdout              |
 +-------------------------------------------------------------------+
 ```
 
-### Pure Data Structures Design
-We reject C++ Standard Template Library (STL) containers like `std::vector` or `std::list` in order to demonstrate low-level memory engineering. 
-
-We represent accounts and transactions using raw structures:
-- `struct Account`: Holds customer metadata and balance in integer cents (e.g., `$10.50` is stored as `1050`) to enable precise integer arithmetic and facilitate integer Radix Sort.
-- `struct Transaction`: Represents an atomic double-entry bookkeeping entry (containing transfer type, source account, destination account, value, and timestamp).
-- `struct AccountList` and `struct TransactionList`: Custom dynamically allocated pointer arrays that double their capacity when full, demonstrating manual `new[]`, `delete[]`, and contiguous memory copies.
+### Pure C Memory Model
+Instead of using container libraries, we implement a custom dynamically sizing contiguous array system:
+- `struct Account`: Holds customer metadata and the current balance represented in **integer cents** (e.g. `$100.50` is stored as `10050`) to avoid floating-point rounding errors and enable integer Radix Sort operations.
+- `struct Transaction`: Represents an atomic ledger log storing source/destination IDs, transaction type (Deposit, Withdrawal, or Transfer), absolute values in cents, and automated timestamps.
+- `struct AccountList` and `struct TransactionList`: Contiguous blocks of memory dynamically resized using `malloc` and `realloc` to achieve linear expansion capabilities.
 
 ---
 
 ## 4. Algorithm
-Standard sorting algorithms (like Quick Sort or Merge Sort) are comparison-based and have a theoretical lower bound of $O(n \log n)$. When sorting massive financial streams, we can exploit the integer nature of transaction amounts (cents) and account numbers to sort in linear time using **Radix Sort**.
+Traditional sorting algorithms (such as Quick Sort or Merge Sort) rely on comparisons, yielding a lower-bound time complexity of $O(n \log n)$. Since bank balances and transfer amounts are represented as integer cents, we bypass comparison limits using **LSD Radix Sort**.
 
 ### Radix Sort (Least Significant Digit - LSD)
-Radix Sort is a non-comparative integer sorting algorithm. It sorts values digit by digit, starting from the least significant digit (1s place) up to the most significant digit (10s, 100s, etc.).
+Radix Sort sorts elements digit by digit, from the least significant digit (1s place) up to the most significant digit (10s, 100s, etc.). To keep the sorting stable (preserving the relative order of equal keys), **Counting Sort** is used as the intermediate subroutine.
 
-For each digit, a stable sorting algorithm must be used to preserve the relative order of items with identical digits. We implement **Counting Sort** as the stable subroutine.
+#### Complexity Analysis
+- **Time Complexity**: $O(d \cdot (n + k))$ where $n$ is the array size, $d$ is the number of digits in the maximum value, and $k$ is the base (radix) of representation (base 10, so $k=10$). Since digit length $d$ is tightly bounded for standard financial amounts, Radix Sort operates in **linear time $O(n)$**.
+- **Space Complexity**: $O(n + k)$ auxiliary space required for intermediate counting sort buffers.
 
-#### Time & Space Complexity
-- **Time Complexity**: $O(d \cdot (n + k))$, where:
-  - $n$ is the number of elements to sort.
-  - $d$ is the number of digits in the maximum value (keys of length $d$).
-  - $k$ is the radix or base of the number system (base 10, so $k = 10$).
-  Since $d$ and $k$ are constant for standard financial amounts (e.g., maximum deposit limits are well-bounded), Radix Sort executes in **linear time $O(n)$**, outperforming comparison sorts.
-- **Space Complexity**: $O(n + k)$ auxiliary space due to the stable counting sort output buffer.
-
-### Radix Sort Pseudocode
-```text
-function radixSort(array, size):
-    maxVal = getMax(array, size)
+### Radix Sort C Pseudocode
+```c
+void countSort(int* array, int n, int exp) {
+    int output[n];
+    int count[10] = {0};
     
-    // Perform stable counting sort for each digit position (exp = 10^i)
-    for exp = 1; maxVal / exp > 0; exp *= 10:
-        countingSort(array, size, exp)
-
-function countingSort(array, size, exp):
-    output[size]
-    count[10] = {0}
+    for (int i = 0; i < n; i++)
+        count[(array[i] / exp) % 10]++;
+        
+    for (int i = 1; i < 10; i++)
+        count[i] += count[i - 1];
+        
+    for (int i = n - 1; i >= 0; i--) {
+        output[count[(array[i] / exp) % 10] - 1] = array[i];
+        count[(array[i] / exp) % 10]--;
+    }
     
-    // Store frequency of digits at position (val/exp)%10
-    for i = 0 to size - 1:
-        digit = (array[i].value / exp) % 10
-        count[digit]++
-        
-    // Compute cumulative offsets
-    for i = 1 to 9:
-        count[i] += count[i-1]
-        
-    // Build stable output array by traversing input backwards
-    for i = size - 1 down to 0:
-        digit = (array[i].value / exp) % 10
-        output[count[digit] - 1] = array[i]
-        count[digit]--
-        
-    // Copy output back to original array
-    for i = 0 to size - 1:
-        array[i] = output[i]
+    for (int i = 0; i < n; i++)
+        array[i] = output[i];
+}
+
+void radixSort(int* array, int n) {
+    int maxVal = getMax(array, n);
+    for (int exp = 1; maxVal / exp > 0; exp *= 10) {
+        countSort(array, n, exp);
+    }
+}
 ```
 
 ---
 
 ## 5. Code Walkthrough
-The source code is contained in [bank_system.cpp](file:///c:/Users/Admin/Documents/aa/1%20(14)/bank_system.cpp). Here are the key structural components:
+The implementation is in [`bank_system.c`](file:///c:/Users/Admin/Documents/aa/1%20(14)/bank_system.c).
 
-### 1. Pointer-Based Dynamic Lists
-Contiguous pointer-based lists manage customer accounts and log transactions:
-```cpp
+### 1. Raw Dynamic Array List Expansion
+Instead of C++ style abstractions, memory blocks are allocated and expanded using standard C pointers and `realloc`:
+```c
 struct AccountList {
-    Account* data;
+    struct Account* data;
     int size;
     int capacity;
 };
 
-void addAccount(AccountList& list, const Account& acc) {
-    if (list.size >= list.capacity) {
-        list.capacity *= 2;
-        Account* newData = new Account[list.capacity];
-        for (int i = 0; i < list.size; ++i) {
-            newData[i] = list.data[i];
-        }
-        delete[] list.data;
-        list.data = newData;
+void initAccountList(struct AccountList* list) {
+    list->size = 0;
+    list->capacity = 4;
+    list->data = (struct Account*)malloc(list->capacity * sizeof(struct Account));
+}
+
+void addAccount(struct AccountList* list, struct Account acc) {
+    if (list->size >= list->capacity) {
+        list->capacity *= 2;
+        list->data = (struct Account*)realloc(list->data, list->capacity * sizeof(struct Account));
     }
-    list.data[list.size++] = acc;
+    list->data[list->size++] = acc;
 }
 ```
 
-### 2. Custom LSD Radix Sort implementation
-```cpp
-void countSortAccounts(Account* arr, int n, int exp) {
-    Account* output = new Account[n];
+### 2. Custom LSD Radix Sort in C
+```c
+void countSortAccounts(struct Account* arr, int n, int exp) {
+    struct Account* output = (struct Account*)malloc(n * sizeof(struct Account));
     int count[10] = {0};
 
     for (int i = 0; i < n; i++) {
@@ -168,34 +157,7 @@ void countSortAccounts(Account* arr, int n, int exp) {
     for (int i = 0; i < n; i++) {
         arr[i] = output[i];
     }
-    delete[] output;
-}
-
-void radixSortAccounts(Account* arr, int n) {
-    if (n <= 1) return;
-    int maxBalance = arr[0].balance;
-    for (int i = 1; i < n; i++) {
-        if (arr[i].balance > maxBalance) {
-            maxBalance = arr[i].balance;
-        }
-    }
-    for (int exp = 1; maxBalance / exp > 0; exp *= 10) {
-        countSortAccounts(arr, n, exp);
-    }
-}
-```
-
-### 3. Static HTML Presenter Export
-The program dynamically writes `report.html`. The generator renders clean HTML markup:
-```cpp
-void generateHTMLReport(const AccountList& accountList, const TransactionList& txList, const char* filename) {
-    std::ofstream html(filename);
-    // ... Calculates stats ...
-    // ... Sorts copy lists using radixSortAccounts and radixSortTransactions ...
-    html << "<!DOCTYPE html>\n<html>\n<head><title>Apex Ledger</title></head>\n";
-    html << "<body style=\"font-family: Arial; background-color: #f4f6f9; padding: 20px;\">\n";
-    // ... Generates tables with CSS-like inline presentability attributes ...
-    html << "</body>\n</html>";
+    free(output);
 }
 ```
 
@@ -203,58 +165,97 @@ void generateHTMLReport(const AccountList& accountList, const TransactionList& t
 
 ## 6. Output & Verification
 
-### Sample Console Interface
-Upon running, the C++ program boots up a pre-populated simulation log and launches an interactive command-line banking terminal:
-```text
---- PRE-POPULATING BANK LEDGER SIMULATION ---
-[SUCCESS] Account created for Alice Smith (ID: 1001) with initial balance of $5000.00.
-[SUCCESS] Account created for Bob Miller (ID: 1002) with initial balance of $1200.00.
-[SUCCESS] Account created for Charlie Davis (ID: 1003) with initial balance of $8500.00.
-[SUCCESS] Account created for Diana Prince (ID: 1004) with initial balance of $450.00.
-[SUCCESS] Account created for Ethan Hunt (ID: 1005) with initial balance of $25000.00.
-[SUCCESS] Deposited $1000.00 to Account ID: 1001. New Balance: $6000.00.
-[SUCCESS] Withdrew $300.00 from Account ID: 1002. New Balance: $900.00.
-[SUCCESS] Transferred $2500.00 from Account 1003 to Account 1004.
-[SUCCESS] Transferred $1500.00 from Account 1005 to Account 1001.
-[SUCCESS] Deposited $750.00 to Account ID: 1004. New Balance: $3700.00.
-[SUCCESS] Withdrew $5000.00 from Account ID: 1005. New Balance: $18500.00.
-[SUCCESS] Transferred $800.00 from Account 1001 to Account 1002.
-[SUCCESS] Transferred $1100.00 from Account 1002 to Account 1003.
---- LEDGER PRE-POPULATION COMPLETE ---
+Upon boot, the simulator sets up a mock bank state with five active users (Alice, Bob, Charlie, Diana, Ethan) and performs 8 transactions. Selecting options `6` and `8` displays sorted tables using **LSD Radix Sort**:
 
-============================================
-         APEX CORE BANKING SUITE            
-============================================
- 1. Create New Customer Account
- 2. Perform Deposit
- 3. Perform Withdrawal
- 4. Perform Transfer
- 5. Display Accounts (Console - Chronological)
- 6. Display Accounts (Console - Radix Sorted by Balance)
- 7. Display Transactions (Console - Chronological)
- 8. Display Transactions (Console - Radix Sorted by Value)
- 9. Export State to HTML Statement Report
- 0. Save & Exit Program
-============================================
+### Accounts Sorted Descending by Balance (Option 6)
+```text
+--- RADIX SORTED ACCOUNTS (BALANCES DESCENDING) ---
+Rank   Account ID      Owner Name                    Balance
+--------------------------------------------------------------------
+#1     1005            Ethan Hunt                 $18500.00
+#2     1003            Charlie Davis               $7100.00
+#3     1001            Alice Smith                 $6700.00
+#4     1004            Diana Prince                $3700.00
+#5     1002            Bob Miller                   $600.00
 ```
 
-### Visual HTML Presentability
-By running choice `9` or exiting the program, the system exports [report.html](file:///c:/Users/Admin/Documents/aa/1%20(14)/report.html). It displays:
-1. **Key Performance Indicators (KPIs)**: Total Deposits (Assets Under Management), Active Accounts, and Audited Transactions.
-2. **Customer Ledger Table**: Ranked dynamically by account balance using Radix Sort.
-3. **Audit Ledger Table**: Displays all chronological transactions sorted descending by amount value, highlighting high-value auditing records (transactions $\ge \$500.00$ are colored light red for regulatory review).
+### Transactions Sorted Descending by Size (Option 8)
+```text
+--- RADIX SORTED TRANSACTIONS (AMOUNT DESCENDING) ---
+Rank   Tx ID      Type         Source       Dest         Timestamp              Amount
+----------------------------------------------------------------------------------------------
+#1     TX-10006   WITHDRAWAL   ACC-10005    EXTERNAL     2026-05-28 23:45:00  $5000.00
+#2     TX-10003   TRANSFER     ACC-10003    ACC-10004    2026-05-28 23:45:00  $2500.00
+#3     TX-10004   TRANSFER     ACC-10005    ACC-10001    2026-05-28 23:45:00  $1500.00
+#4     TX-10008   TRANSFER     ACC-10002    ACC-10003    2026-05-28 23:45:00  $1100.00
+#5     TX-10001   DEPOSIT      EXTERNAL     ACC-10001    2026-05-28 23:45:00  $1000.00
+#6     TX-10007   TRANSFER     ACC-10001    ACC-10002    2026-05-28 23:45:00   $800.00
+#7     TX-10005   DEPOSIT      EXTERNAL     ACC-10004    2026-05-28 23:45:00   $750.00
+#8     TX-10002   WITHDRAWAL   ACC-10002    EXTERNAL     2026-05-28 23:45:00   $300.00
+```
 
 ---
 
-## 7. Conclusion
-This project successfully demonstrates the foundational operations of commercial banking systems without the overhead of heavy software frameworks, databases, or libraries. By implementing custom dynamically resizable structs, we gained granular control over raw memory, ensuring minimal allocation overhead. 
+## 7. How to Install C Compiler (GCC) on Windows
 
-Integrating a custom Least Significant Digit (LSD) Radix Sort highlighted the power of non-comparative sorting for transaction ledgers and customer balances, performing audits in highly-efficient linear time $O(n)$ instead of $O(n \log n)$. The resulting system highlights that clean code, minimal dependencies, and proper algorithmic planning can build a high-performance banking transaction core that easily exports clean HTML data summaries for customer statement presentation.
+To run the interactive simulator, you need a C compiler installed. The modern, recommended way to set up the **GNU Compiler Collection (GCC / G++)** on Windows is through **MSYS2**.
+
+### Step 1: Download and Run MSYS2 Installer
+1. Open your browser and navigate to the official website: [msys2.org](https://www.msys2.org/)
+2. Download the installer executable (usually named `msys2-x86_64-XXXXXXXX.exe`).
+3. Run the installer and follow the wizard instructions. It is highly recommended to keep the default installation folder (`C:\msys2`).
+
+### Step 2: Install the GCC Compiler Suite
+Once the MSYS2 installation finishes, it will open an MSYS2 terminal (a purple console shell). 
+1. In the terminal window, run the following command to update the package manager database:
+   ```bash
+   pacman -Syu
+   ```
+   *Note: If the terminal prompts you to close it to complete the update, close it and re-open the "MSYS2 UCRT64" shell from your Windows Start Menu.*
+
+2. Run the command to install the MinGW-w64 toolchain (which contains GCC, GDB debugger, and Make tools):
+   ```bash
+   pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
+   ```
+3. When prompted to select packages, press `Enter` to install **all** packages in the toolchain group.
+4. When prompted with `y/n` to proceed with the installation, type `y` and press `Enter`. Wait for the installation to finish.
+
+### Step 3: Add the Compiler to Windows System Environment Variables (PATH)
+To make the `gcc` command accessible in standard Windows command shells (PowerShell, Command Prompt, VS Code Terminal):
+1. Press the **Windows Key** on your keyboard, type `env`, and select **Edit the system environment variables**.
+2. In the System Properties window, click the **Environment Variables...** button at the bottom.
+3. In the "System variables" panel (bottom panel), find the variable named **`Path`**, select it, and click **Edit...**.
+4. Click **New** on the right side, and paste the path to the MinGW binary folder (depending on what environment you installed, UCRT64 is modern standard):
+   ```text
+   C:\msys2\ucrt64\bin
+   ```
+5. Click **OK** on all three open windows to save your changes.
+
+### Step 4: Verify the Installation
+1. Open a **new** PowerShell or Command Prompt window (it must be a new window to load the updated Environment Variables).
+2. Run the following command:
+   ```powershell
+   gcc --version
+   ```
+3. If the installation was successful, it will display GCC version information, e.g.:
+   `gcc.exe (Rev3, Built by MSYS2 project) 13.2.0`
+
+### Step 5: Compile and Run the Project
+Once GCC is installed, compile and run this banking project in your shell:
+```bash
+# 1. Navigate to the project workspace
+cd "c:\Users\Admin\Documents\aa\1 (14)"
+
+# 2. Compile the C code
+gcc -O3 bank_system.c -o bank_system.exe
+
+# 3. Execute the simulation
+.\bank_system.exe
+```
 
 ---
 
 ## 8. References
-1. Knuth, Donald E. *The Art of Computer Programming, Volume 3: Sorting and Searching*. Addison-Wesley Professional, 1997. (Section 5.2.5: Radix Sorting).
-2. Cormen, Thomas H., Leiserson, Charles E., Rivest, Ronald L., and Stein, Clifford. *Introduction to Algorithms*. MIT Press, 2022. (Chapter 8: Sorting in Linear Time).
-3. Tanenbaum, Andrew S. *Structured Computer Organization*. Pearson, 2016. (Ledger data layouts and raw memory management paradigms).
-4. Fowler, Martin. *Analysis Patterns: Reusable Object Models*. Addison-Wesley Professional, 1996. (Account and Transaction ledger structures for financial engineering).
+1. Knuth, Donald E. *The Art of Computer Programming, Volume 3: Sorting and Searching*. Section 5.2.5: Radix Sorting.
+2. Cormen, Thomas H., Leiserson, Charles E., Rivest, Ronald L., and Stein, Clifford. *Introduction to Algorithms*. Chapter 8: Sorting in Linear Time.
+3. Kernighan, Brian W. and Ritchie, Dennis M. *The C Programming Language*. Prentice Hall (Dynamic pointer layouts and string manipulations).
