@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apex Ledger - Core Banking Report</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; color: #333;">
+    <div style="background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h1 style="margin: 0; font-size: 28px;">Apex Ledger Simulation Suite</h1>
+        <p style="margin: 5px 0 0 0; font-size: 14px; opacity: 0.8;">Demonstrating Core Banking Ledgers, Custom Data Structures & Radix Sort Auditing</p>
+    </div>
+    <div style="display: table; width: 100%; margin-bottom: 25px; border-spacing: 15px 0; margin-left: -15px; margin-right: -15px;">
+        <div style="display: table-cell; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); width: 33%;">
+            <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #777; font-weight: bold;">Total Deposits (AUM)</p>
+            <h2 style="margin: 10px 0 0 0; color: #1e3c72;">$36,600.00</h2>
+        </div>
+        <div style="display: table-cell; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); width: 33%;">
+            <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #777; font-weight: bold;">Active Accounts</p>
+            <h2 style="margin: 10px 0 0 0; color: #2e7d32;">5 Accounts</h2>
+        </div>
+        <div style="display: table-cell; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); width: 33%;">
+            <p style="margin: 0; font-size: 12px; text-transform: uppercase; color: #777; font-weight: bold;">Total Transactions Audited</p>
+            <h2 style="margin: 10px 0 0 0; color: #c62828;">8 Entries</h2>
+        </div>
+    </div>
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 25px;">
+        <h2 style="margin-top: 0; margin-bottom: 15px; color: #1e3c72; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">Customer Accounts (Sorted by Balance Descending via Radix Sort)</h2>
+        <table border="0" cellpadding="12" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f8f9fa; text-align: left; border-bottom: 2px solid #ddd;">
+                    <th>Rank</th>
+                    <th>Account ID</th>
+                    <th>Customer Name</th>
+                    <th style="text-align: right;">Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="font-weight: bold; color: #777;">#1</td>
+                    <td><code>1005</code></td>
+                    <td style="font-weight: bold;">Ethan Hunt</td>
+                    <td style="text-align: right; font-weight: bold; color: #2e7d32;">$18,500.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="font-weight: bold; color: #777;">#2</td>
+                    <td><code>1003</code></td>
+                    <td style="font-weight: bold;">Charlie Davis</td>
+                    <td style="text-align: right; font-weight: bold; color: #2e7d32;">$7,100.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="font-weight: bold; color: #777;">#3</td>
+                    <td><code>1001</code></td>
+                    <td style="font-weight: bold;">Alice Smith</td>
+                    <td style="text-align: right; font-weight: bold; color: #2e7d32;">$6,700.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="font-weight: bold; color: #777;">#4</td>
+                    <td><code>1004</code></td>
+                    <td style="font-weight: bold;">Diana Prince</td>
+                    <td style="text-align: right; font-weight: bold; color: #2e7d32;">$3,700.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="font-weight: bold; color: #777;">#5</td>
+                    <td><code>1002</code></td>
+                    <td style="font-weight: bold;">Bob Miller</td>
+                    <td style="text-align: right; font-weight: bold; color: #2e7d32;">$600.00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="margin-top: 0; margin-bottom: 15px; color: #1e3c72; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">Audited Ledger Transactions (Sorted by Value Descending via Radix Sort)</h2>
+        <table border="0" cellpadding="12" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f8f9fa; text-align: left; border-bottom: 2px solid #ddd;">
+                    <th>Tx ID</th>
+                    <th>Type</th>
+                    <th>Source ID</th>
+                    <th>Destination ID</th>
+                    <th>Timestamp</th>
+                    <th style="text-align: right;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #eee; background-color: #ffebee;">
+                    <td><code>TX-10006</code></td>
+                    <td><span style="background-color: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">WITHDRAWAL</span></td>
+                    <td><code>ACC-10005</code></td>
+                    <td style="color: #999; font-style: italic;">External (Withdrawal)</td>
+                    <td>2026-05-28 23:26:40</td>
+                    <td style="text-align: right; font-weight: bold;">$5,000.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee; background-color: #ffebee;">
+                    <td><code>TX-10003</code></td>
+                    <td><span style="background-color: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">TRANSFER</span></td>
+                    <td><code>ACC-10003</code></td>
+                    <td><code>ACC-10004</code></td>
+                    <td>2026-05-28 23:24:55</td>
+                    <td style="text-align: right; font-weight: bold;">$2,500.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee; background-color: #ffebee;">
+                    <td><code>TX-10004</code></td>
+                    <td><span style="background-color: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">TRANSFER</span></td>
+                    <td><code>ACC-10005</code></td>
+                    <td><code>ACC-10001</code></td>
+                    <td>2026-05-28 23:25:20</td>
+                    <td style="text-align: right; font-weight: bold;">$1,500.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee; background-color: #ffebee;">
+                    <td><code>TX-10008</code></td>
+                    <td><span style="background-color: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">TRANSFER</span></td>
+                    <td><code>ACC-10002</code></td>
+                    <td><code>ACC-10003</code></td>
+                    <td>2026-05-28 23:28:11</td>
+                    <td style="text-align: right; font-weight: bold;">$1,100.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td><code>TX-10001</code></td>
+                    <td><span style="background-color: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">DEPOSIT</span></td>
+                    <td style="color: #999; font-style: italic;">External (Deposit)</td>
+                    <td><code>ACC-10001</code></td>
+                    <td>2026-05-28 23:24:00</td>
+                    <td style="text-align: right; font-weight: bold;">$1,000.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee; background-color: #fafafa;">
+                    <td><code>TX-10007</code></td>
+                    <td><span style="background-color: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">TRANSFER</span></td>
+                    <td><code>ACC-10001</code></td>
+                    <td><code>ACC-10002</code></td>
+                    <td>2026-05-28 23:27:35</td>
+                    <td style="text-align: right; font-weight: bold;">$800.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td><code>TX-10005</code></td>
+                    <td><span style="background-color: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">DEPOSIT</span></td>
+                    <td style="color: #999; font-style: italic;">External (Deposit)</td>
+                    <td><code>ACC-10004</code></td>
+                    <td>2026-05-28 23:25:50</td>
+                    <td style="text-align: right; font-weight: bold;">$750.00</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #eee; background-color: #fafafa;">
+                    <td><code>TX-10002</code></td>
+                    <td><span style="background-color: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">WITHDRAWAL</span></td>
+                    <td><code>ACC-10002</code></td>
+                    <td style="color: #999; font-style: italic;">External (Withdrawal)</td>
+                    <td>2026-05-28 23:24:25</td>
+                    <td style="text-align: right; font-weight: bold;">$300.00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="text-align: center; margin-top: 30px; font-size: 12px; color: #777; border-top: 1px solid #ddd; padding-top: 15px;">
+        Apex Ledger Simulator Output | Generated statically by running <code>bank_system.cpp</code> in Windows Command Prompt/PowerShell.<br>
+        Implemented with custom pointer-based data structures and Least Significant Digit (LSD) Radix Sort algorithm.
+    </div>
+</body>
+</html>

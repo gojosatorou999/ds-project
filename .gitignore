@@ -1,0 +1,14 @@
+# Compiled executables and objects
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# VS Code / IDE configs
+.vscode/
+.idea/
+
+# Local simulation files that can be regenerated
+# report.html
